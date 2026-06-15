@@ -1,0 +1,23 @@
+%% Databricks <-> OneLake: the four integration paths and their auth models.
+%% Renders inline on GitHub when embedded in a ```mermaid code block.
+flowchart LR
+    subgraph DBX["Azure Databricks"]
+        UC["Unity Catalog<br/>(governance)"]
+        CC["Classic / job cluster"]
+        SL["Serverless compute"]
+    end
+
+    subgraph FAB["Microsoft Fabric"]
+        OL["OneLake<br/>(lakehouse, tables, shortcuts)"]
+    end
+
+    OL -- "1 · Catalog federation — read in place<br/>auth: Access Connector managed identity" --> UC
+    CC -- "2a · Write Delta (ABFS OAuth)<br/>auth: service principal" --> OL
+    SL -- "2b · Write Delta (MSAL + deltalake)<br/>auth: service principal" --> OL
+    UC -- "3 · UC mirroring — read-only sync into Fabric<br/>auth: delegated SP / user identity" --> OL
+    OL <-. "4 · Shortcuts / zero-copy connective tissue" .-> UC
+
+    classDef dbx fill:#FF3621,stroke:#b3260f,color:#fff;
+    classDef fab fill:#117865,stroke:#0b5547,color:#fff;
+    class UC,CC,SL dbx;
+    class OL fab;

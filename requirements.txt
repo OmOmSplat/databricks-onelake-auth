@@ -1,0 +1,6 @@
+# Required for the serverless (Pattern 2) path.
+# Classic clusters (Pattern 1) and the Access Connector path (Pattern 3)
+# rely on the Databricks runtime + Unity Catalog and need no extra installs.
+msal>=1.28
+deltalake>=0.17
+pandas>=2.0

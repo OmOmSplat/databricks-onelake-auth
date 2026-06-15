@@ -1,0 +1,65 @@
+<svg viewBox="0 0 980 560" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Helvetica, Arial, sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">Databricks and OneLake: the four integration paths</title>
+  <desc id="d">Azure Databricks on the left and Microsoft Fabric OneLake on the right, connected by four labeled paths: catalog federation (read), write, Unity Catalog mirroring, and shortcuts, each annotated with its authentication model.</desc>
+
+  <defs>
+    <marker id="arrowR" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#475569"/>
+    </marker>
+    <marker id="arrowL" markerWidth="10" markerHeight="10" refX="0" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M8,0 L0,3 L8,6 Z" fill="#475569"/>
+    </marker>
+  </defs>
+
+  <!-- Title -->
+  <text x="490" y="38" text-anchor="middle" font-size="22" font-weight="700" fill="#0f172a">Databricks ↔ OneLake — four integration paths</text>
+  <text x="490" y="62" text-anchor="middle" font-size="13" fill="#64748b">Compute model dictates the auth model</text>
+
+  <!-- Left panel: Azure Databricks -->
+  <rect x="55" y="110" width="285" height="370" rx="14" fill="#fff5f3" stroke="#FF3621" stroke-width="2"/>
+  <rect x="55" y="110" width="285" height="44" rx="14" fill="#FF3621"/>
+  <rect x="55" y="140" width="285" height="14" fill="#FF3621"/>
+  <text x="197" y="139" text-anchor="middle" font-size="16" font-weight="700" fill="#ffffff">Azure Databricks</text>
+  <rect x="80" y="180" width="235" height="56" rx="9" fill="#ffffff" stroke="#FF3621" stroke-width="1.5"/>
+  <text x="197" y="205" text-anchor="middle" font-size="14" font-weight="600" fill="#0f172a">Unity Catalog</text>
+  <text x="197" y="223" text-anchor="middle" font-size="11.5" fill="#64748b">governance layer</text>
+  <rect x="80" y="252" width="235" height="48" rx="9" fill="#ffffff" stroke="#fca5a5" stroke-width="1.5"/>
+  <text x="197" y="281" text-anchor="middle" font-size="13" fill="#0f172a">Classic / job cluster</text>
+  <rect x="80" y="316" width="235" height="48" rx="9" fill="#ffffff" stroke="#fca5a5" stroke-width="1.5"/>
+  <text x="197" y="345" text-anchor="middle" font-size="13" fill="#0f172a">Serverless compute</text>
+
+  <!-- Right panel: Microsoft Fabric -->
+  <rect x="640" y="110" width="285" height="370" rx="14" fill="#eef7f5" stroke="#117865" stroke-width="2"/>
+  <rect x="640" y="110" width="285" height="44" rx="14" fill="#117865"/>
+  <rect x="640" y="140" width="285" height="14" fill="#117865"/>
+  <text x="782" y="139" text-anchor="middle" font-size="16" font-weight="700" fill="#ffffff">Microsoft Fabric</text>
+  <rect x="665" y="210" width="235" height="170" rx="10" fill="#ffffff" stroke="#117865" stroke-width="1.5"/>
+  <text x="782" y="285" text-anchor="middle" font-size="15" font-weight="700" fill="#0f172a">OneLake</text>
+  <text x="782" y="307" text-anchor="middle" font-size="11.5" fill="#64748b">lakehouse · tables</text>
+  <text x="782" y="323" text-anchor="middle" font-size="11.5" fill="#64748b">shortcuts</text>
+
+  <!-- Path 1: federation (Fabric -> Databricks, read) -->
+  <text x="490" y="180" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1e293b">1 · Catalog federation — read in place</text>
+  <text x="490" y="196" text-anchor="middle" font-size="11" fill="#64748b">auth: Access Connector managed identity</text>
+  <line x1="640" y1="208" x2="340" y2="208" stroke="#475569" stroke-width="2" marker-end="url(#arrowL)"/>
+
+  <!-- Path 2: write (Databricks -> Fabric) -->
+  <text x="490" y="248" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1e293b">2 · Write Delta</text>
+  <text x="490" y="264" text-anchor="middle" font-size="11" fill="#64748b">auth: service principal</text>
+  <text x="490" y="279" text-anchor="middle" font-size="10.5" fill="#94a3b8">classic: ABFS OAuth · serverless: MSAL + deltalake</text>
+  <line x1="340" y1="292" x2="640" y2="292" stroke="#475569" stroke-width="2" marker-end="url(#arrowR)"/>
+
+  <!-- Path 3: mirroring (Databricks UC -> Fabric, Fabric reads) -->
+  <text x="490" y="332" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1e293b">3 · Unity Catalog mirroring</text>
+  <text x="490" y="348" text-anchor="middle" font-size="11" fill="#64748b">read-only sync · auth: delegated SP / user</text>
+  <line x1="340" y1="360" x2="640" y2="360" stroke="#475569" stroke-width="2" marker-end="url(#arrowR)"/>
+
+  <!-- Path 4: shortcuts (bidirectional) -->
+  <text x="490" y="408" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1e293b">4 · Shortcuts / zero-copy</text>
+  <text x="490" y="424" text-anchor="middle" font-size="11" fill="#64748b">connective tissue</text>
+  <line x1="340" y1="438" x2="640" y2="438" stroke="#475569" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#arrowR)" marker-start="url(#arrowL)"/>
+
+  <!-- Footer rule of thumb -->
+  <text x="490" y="510" text-anchor="middle" font-size="12" fill="#475569">Fabric owns data → federate (1) · Databricks owns data → mirror (3) · Databricks persists results → write (2)</text>
+  <text x="490" y="532" text-anchor="middle" font-size="11.5" fill="#94a3b8">Storage firewall? Allow the Workspace Identity through it — even with a service principal.</text>
+</svg>
